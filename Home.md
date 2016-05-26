@@ -6,7 +6,7 @@ Please feel free to contribute to it to make it more useful.
 
 [[Producing MicroAODs for data|Producing-MicroAODS-for-data]]
 
-[[Preparing nutples|Preparing-nutples]]
+[[Preparing ntuples|Preparing-ntuples]]
 
 [[Control plots|Control-plots]]
 
