@@ -14,7 +14,7 @@ This focuses on the production of microAODs for data.
 1. Make a snapshot of the existing dataset catalog.  
     ```
     TMP_CATALOG=${CAMPAIGN}_p${PART}_temp
-    fggManageSamples.py -m diphotons -C  catimport diphotons:${CAMPAIGN} \*Run2016\*
+    fggManageSamples.py -m diphotons -C ${TMP_CATALOG}  catimport diphotons:${CAMPAIGN} \*Run2016\*
     ```
 
 1. Prepare work area in flashgg  
@@ -77,10 +77,10 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
     #!/bin/bash
 
     # import files from DBS
-    fggManageSamples.py fggManageSamples.py -m diphotons -C ${TEMP_CATALOG} import '/*/*${MY_GRID_USER}*${CAMPAIGN}_p${PART}'
+    fggManageSamples.py fggManageSamples.py -m diphotons -C ${TMP_CATALOG} import '/*/*${MY_GRID_USER}*${CAMPAIGN}_p${PART}'
 
     # run check jobs
-    fggManageSamples.py -m diphotons -C ${TEMP_CATALOG}  -q 8nm
+    fggManageSamples.py -m diphotons -C ${TMP_CATALOG}  -q 8nm
 
     # resubmit possibly failed jobs
     cat running_tasks.txt |  tr ' ' '\n' | parallel -j 6 'crab resubmit {}'
