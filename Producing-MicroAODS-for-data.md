@@ -90,3 +90,25 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
 
     while [[ 1==1 ]]; do ./mon.sh; sleep 360; done
     ```
+
+1. Once production is over, import new datasets in catalog.  
+    ```
+    fggManageSamples.py -m diphotons -C ${CAMPAIGN}  catimport diphotons:${TMP_CATALOG}\*Run2016\*
+    fggManageSamples.py -m diphotons -C ${CAMPAIGN}  check
+    ```
+
+1. Commit new catalog and make pull request.  
+    ```
+    cd ${CMSSW_BASE}/src/diphotons
+    git checkout -b production_${CAMPAIGN}_p${PART}
+    
+    git add MetaData/data/${TMP_CATALOG}/datasets.json
+    git commit
+
+    MY_GITHUB_NAME=$(git config --get user.github)
+    git remote add ${MY_GITHUB_NAME} git@github.com:${MY_GITHUB_NAME}/diphotons.git
+    git push -u ${MY_GITHUB_NAME} production_${CAMPAIGN}_p${PART}
+    ```
+
+
+
