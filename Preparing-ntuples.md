@@ -1,0 +1,36 @@
+# Preparing ntuples
+
+All analysis-related ntuples are run using the file `diphotons/Analysis/config/high_mass_analysis.py`.
+
+The code creates trees and histograms for different diphoton selections using the flashgg selectors and dumpers.
+Three kind of selections are supported:
+* single photon
+* double photon
+* electron 
+
+A list of example command lines to run the code is kept in `diphotons/Analysis/macros/runAll.sh`
+
+Json files with samples selections are all kept under `diphotons/Analysis/config/`
+
+## Configuration for Zee control plots
+
+The json file with the samples selection is `diphotons/Analysis/config/jobs_dielectrons_80.json`
+
+Roughly 40 jobs per sample are ok in this configuration. Example command line:   
+```
+fggRunJobs.py --load ../config/jobs_dielectron_80.json      ../config/high_mass_analysis.py applyDiphotonCorrections=1 maxEvents=-1  -d double_ele_spring16v1_sync_${version} -n 40 -q 1nd -H
+```
+
+## For diphoton selection
+
+The json file with the samples selection is `diphotons/Analysis/config/jobs_diphotons_80.json`
+
+Here the number of jobs varies according to the process. Two jobs are usually ok for signal datasets. 
+For all the others, roughly 50 jobs per dataset are ok. See the json file for more specific options.
+```
+fggRunJobs.py --load ../config/jobs_diphoton_80.json     ../config/high_mass_analysis.py applyDiphotonCorrections=1 maxEvents=-1  -d full_analysis_spring16v1_sync_${version} -n 50 -H -q 1nh 
+```
+
+It may be needed to replace the `1nh` queue with the `8nh` one.
+
+
