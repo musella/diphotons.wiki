@@ -14,7 +14,7 @@ This focuses on the production of microAODs for data.
 1. Make a snapshot of the existing dataset catalog.  
     ```
     TMP_CATALOG=${CAMPAIGN}_p${PART}_temp
-    fggManageSamples.py -m diphotons -C  catimport diphotons:${CAMPAIGN}_v1 \*Run2016\*
+    fggManageSamples.py -m diphotons -C  catimport diphotons:${CAMPAIGN} \*Run2016\*
     ```
 
 1. Prepare work area in flashgg  
