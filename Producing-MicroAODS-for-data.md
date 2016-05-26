@@ -80,7 +80,7 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
     fggManageSamples.py fggManageSamples.py -m diphotons -C ${TMP_CATALOG} import '/*/*${MY_GRID_USER}*${CAMPAIGN}_p${PART}*/USER'
 
     # run check jobs
-    fggManageSamples.py -m diphotons -C ${TMP_CATALOG}  -q 8nm
+    fggManageSamples.py -m diphotons -C ${TMP_CATALOG} check -q 8nm
 
     # resubmit possibly failed jobs
     cat running_tasks.txt |  tr ' ' '\n' | parallel -j 6 'crab resubmit {}'
