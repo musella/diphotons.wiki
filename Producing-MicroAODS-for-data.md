@@ -77,7 +77,7 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
     #!/bin/bash
 
     # import files from DBS
-    fggManageSamples.py fggManageSamples.py -m diphotons -C ${TMP_CATALOG} import '/*/*${MY_GRID_USER}*${CAMPAIGN}_p${PART}'
+    fggManageSamples.py fggManageSamples.py -m diphotons -C ${TMP_CATALOG} import '/*/*${MY_GRID_USER}*${CAMPAIGN}_p${PART}/USER'
 
     # run check jobs
     fggManageSamples.py -m diphotons -C ${TMP_CATALOG}  -q 8nm
