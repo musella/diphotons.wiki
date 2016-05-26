@@ -33,4 +33,11 @@ fggRunJobs.py --load ../config/jobs_diphoton_80.json     ../config/high_mass_ana
 
 It may be needed to replace the `1nh` queue with the `8nh` one.
 
+## Stopping and starting the jobs monitoring
+
+The `fggRunJobs.py` script is meant to be run in `screen` in such a way that it can react to finished jobs, possibly resubmitting them, and eventually taking care of merging the output.  
+The script execution can be stopped and restarted. Restarting the execution may be useful e.g. to change some of task execution parameters, such as the batch queue or the maximum number of attempts per job. To restart the execution the command is  
+``fggRunJobs.py --load <task_dir>/config.json --cont <any_extra_option>``  
+At any time, the status of a given task can be checked by running
+``fggRunJobs.py --load <task_dir>/config.json --summary``  
 
