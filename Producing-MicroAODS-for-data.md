@@ -3,8 +3,19 @@
 General instructions on microAOD production are found on the repository README and in the flashgg documentation.
 This focuses on the production of microAODs for data.
 
+1. Environment     
+    ```
+    cmsenv
+    CAMPAIGN=EXOSpring16_v1
+    PART=<incremental number>
+    MY_GRID_USER=`whoami` # or your grid user name if differs from unix account name
+    ```
+
 1. Make a snapshot of the existing dataset catalog.  
-``fggManageSamples.py -m diphotons -C EXOSpring16_v1_temp catimport diphotons:EXOSpring16_v1 \*Run2016\*``
+    ```
+    TMP_CATALOG=${CAMPAIGN}_p${PART}_temp
+    fggManageSamples.py -m diphotons -C  catimport diphotons:${CAMPAIGN}_v1 \*Run2016\*
+    ```
 
 1. Prepare work area in flashgg  
     ```
@@ -16,6 +27,12 @@ This focuses on the production of microAODs for data.
 
     ## config.Data.allowNonValidInputDataset=True
     EOF
+    ```
+
+1. Set-up crab  
+    ```
+    source /cvmfs/cms.cern.ch/crab3/crab.sh
+    voms-proxy-init --voms cms --valid 168:00
     ```
 
 1. Prepare a target JSON file for the processing.
@@ -31,12 +48,45 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
     ## remove previous config
     rm all_missing.json
 
-    ./fggRollingDataset.py --target myjson_3.8T__\*.txt --dataset <dataset_1>     --catalog diphotons:EXOSpring16_v1_temp
-    ./fggRollingDataset.py --target myjson_3.8T__\*.txt --dataset <dataset_2>     --catalog diphotons:EXOSpring16_v1_temp
+    ./fggRollingDataset.py --target myjson_3.8T__\*.txt --dataset <dataset_1> --catalog diphotons:${TMP_CATALOG}
+    ./fggRollingDataset.py --target myjson_3.8T__\*.txt --dataset <dataset_2> --catalog diphotons:${TMP_CATALOG}
     ...
     ```
-    This will create a folder for each dataset, containing three files: `target.json`, `processed.json` and `missing.json`. The first contains the subset of the target JSON file contained in each dataset, determined filtering the target JSON to be between the minimum and maximum run number in each dataset.
-    The file all_missing.json is meant to be loaded by `prepareCrabJobs.py` and contains the list of dataset to be processed with the corresponding `missing.json` lumi mask.
-    *Note*: The list of primary datasets to be processed is `/SinglePhoton`, `/SingleElectron` and `/DoubleEG`. Please double *check* in DAS the list of secondary datasets. 
+    This will create a folder for each dataset, containing three files: `target.json`, `processed.json` and `missing.json`. The first contains the subset of the target JSON file contained in each dataset, determined filtering the target JSON to be between the minimum and maximum run number in each dataset.  
+    The file `all_missing.json` is meant to be loaded by `prepareCrabJobs.py` and contains the list of dataset to be processed with the corresponding `missing.json` lumi mask.  
+    **Note**: The list of primary datasets to be processed is `/SinglePhoton`, `/SingleElectron` and `/DoubleEG`. Please double *check* in DAS the list of secondary datasets.  
     Currently the list of secondary datasets is `Run2016B-PromptReco-v1` and `Run2016B-PromptReco-v2` 
 
+1. Edit `all_missing.json`  adding empty signal and background dataset lists ``"sig" : [], "bkg" : []``.
+
+1. Prepare crab configurations  
+    ```
+    ./prepareCrabJobs.py -L 30 -C ${CAMPAIGN}_p${PART} -s all_missing.json
+    ```
+
+1. Launch production  
+    ```
+    cd ${CAMPAIGN}_p${PART}
+    parallel --ungroup 'crab sub | tee {}.log' ::: *.py # or explicit list of configs to run
+    ```
+
+1. Monitor production and update catalog, preparing a script to be run continuosly in screen.   
+    ```
+    echo ${CAMPAIGN}_p${PART}/crab_*/ > running_tasks.txt
+    cat > mon.sh << EOF
+    #!/bin/bash
+
+    # import files from DBS
+    fggManageSamples.py fggManageSamples.py -m diphotons -C ${TEMP_CATALOG} import '/*/*${MY_GRID_USER}*${CAMPAIGN}_p${PART}'
+
+    # run check jobs
+    fggManageSamples.py -m diphotons -C ${TEMP_CATALOG}  -q 8nm
+
+    # resubmit possibly failed jobs
+    cat running_tasks.txt |  tr ' ' '\n' | parallel -j 6 'crab resubmit {}'
+    EOF
+
+    chmod 755 mon.sh
+
+    while [[ 1==1 ]]; do ./mon.sh; sleep 360; done
+    ```
