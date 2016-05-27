@@ -65,10 +65,38 @@ The control plots are produced for several categories and selections, which are 
     }, 
 ```
 
+The list of event selections for which the plots are made can also be specified.
+```
+    "selections" : [
+        ["cic",""],
+        ["cicNoChIso","noChIso"],
+        ["cicNoSigmaIetaIeta","noSiEiE",["mass","leadSigmaIeIe","subleadSigmaIeIe"]],
+        ["cicNoPhoIso","noPhoIso",["mass","leadPhoIso","subleadPhoIso","nvtx","rho"]],
+        ["cicNoHoverE","noHoE",["mass","leadHoE","subleadHoE"]],
+        ["cicNoEleVeto","noEleVeto",["mass","leadPassEleVeto","subleadPassEleVeto","leadPixSeed","subleadPixSeed"]],
+        ["cicSBNoChIsoSingleSB","chIsoSingleSB",["mass","leadChIso","subleadChIso","nvtx","rho","phoRndConeChIso"]],
+        ["cicSBNoChIsoDoubleSB","chIsoDoubleSB",["mass","leadChIso","subleadChIso","nvtx","rho","phoRndConeChIso"]]
 
+    ],
+```
 
+For each entry, the syntax is `<selection_name>,<output_folder>,[plots_subset_to_draw]`.
 
+## Making plots from ntuples
 
+The `auto_plotter.py` script can create new plots starting from the trees in the input file and produce histograms with the correct structure needed by the plot scripts. An example command line to unsmear the Zee MC is:
+```
+    ./auto_plotter.py --selection cic \
+        --file  $input/output.root --move cicNoChIsoGenIso:cicNoChIso,cicNoChIsoNonGenIso:cicNoChIso,cicGenIso:cic,cicNonGenIso:cic \
+        --cut "1" \
+        --process "*DY*" \
+        --prescale DY\*:10 \
+        --histograms "nvtx>>nvtx(51,0.5,50.5);rho>>rho(20,0,50);mass*sqrt((leadInitialEnergy*subLeadInitialEnergy)/(leadEnergy*subLeadEnergy))>>lowmass(560,60,200)" \
+    --output $output/output_mc.root
+```
 
-
+Explanation of the options:
+* `--input`, `--output`, and `--cut` have obvious meanings
+* `--process` select the list of processes for which to produce the plots. Omitting it causes all processes found in the input files to be analyzed.
+* `--histograms` specifies the list of histogras to be plot. The syntax is analogous to one used by the `flashgg` dumpers.
 
