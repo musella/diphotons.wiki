@@ -11,12 +11,9 @@ Please feel free to contribute to it to make it more useful.
 [[Control plots|Control-plots]]
 
 [[From ntuples to workspaces|From-ntuples-to-workspaces]]
-
-[[Background model|Background-model]]
-
-[[Signal model|Signal-model]]
-
-[[Datacards|Datacards]]
+* [[Background model|From-ntuples-to-workspaces#Background-model]]
+* [[Signal model|From-ntuples-to-workspaces#Signal-model]]
+* [[Datacards|From-ntuples-to-workspaces#Datacards]]
 
 [[Running combine|Running-combine]]
 
