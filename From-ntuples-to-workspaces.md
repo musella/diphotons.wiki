@@ -6,7 +6,30 @@ This job is split between to scripts.
 * `diphoton/Analysis/macros/templates_maker.py`
 * `diphoton/Analysis/macros/combine_maker.py` 
 
-The first takes care of merging and slicing trees to make datasets, while the seconds runs fits and makes datacards. A wrapper script, `diphoton/Analysis/macros/combine_maker.sh`, run both steps.
+The first takes care of merging and slicing trees to make datasets, while the seconds runs fits and makes datacards. A wrapper script, `diphoton/Analysis/macros/combine_maker.sh`, run both steps.  
+The `templates_maker.py` was originally designed to run purity fits and this is reflected in the terminology used.
 
 The are again configured by JSON files. 
+* `diphotons/Analysis/macros/templates_maker.json`: contains general settings and definitions.
+* `diphotons/Analysis/macros/templates_maker_prepare.json`: contains the `fits` definition. What is meant by `fit` is a specific set of categories, with rules on how to fill each category, together with the list components used in the template fit. 
 
+The `templates_maker.py` can generate datasets for many `fits`, while `combine_maker.py` can only work with one fit at the time.
+
+The files produced by `templates_maker.py` contain the following:
+* a `wtemplates` workspace;
+* a `cfg` string object, containing a subset of the configuration json;
+* several `TTree` corresponding to the datasets in the workspace (for technical reason the datasets are in fact empty and are filled on-the-fly from the trees).
+
+## Generate workspace files and run background fit.
+
+The file `diphotons/Analysis/macros/runAllFits_moriond16.sh` contains the list of commands needed to get from trees to combine datacatds. The background fit can be run as follows:
+   ```
+   dir38=full_analysis_spring16v1_sync_v1_cert_data
+   common_opts="--plot-fit-bands --rescale-signal-to 1e-3 --minos-bands --compute-fwhm --prepare-data --no-parametric-signal-nuisances --saveas pdf,root,convert_png --plot-blind 500,4000"
+
+./combine_maker.sh $dir38 --lumi 0.25 --fit-name cic2  $common_opts --fit-background --mag-field 3.8T --load lumi.json --label bkg_fit
+   ```
+
+The input folder, `full_analysis_spring16v1_sync_v1_cert_data` in the above example, is searched for in the execution folder or else in `~musella/public/worspace/exo`. 
+
+*Note*: please make sure to include the option `--plot-blind 500,4000` when dealing with blind data.
