@@ -53,6 +53,22 @@ The script to run Zee control plots is analogous to the diphoton one and it is l
 
 ## Hacking the JSON files
 
+The control plots are produced for several categories and selections, which are controlled by the JSON file. In the input files, events are split in 4 categories, `EBEBHighR9`, `EBEBLowR9`, `EBEEHighR9`, and `EBEEHighR9`: the scripts can combine arbitrarily these categories when making plots. This is controlled by the `groups` option.  
+```
+    "groups": {
+        "EBEB"       : ["EBHighR9","EBLowR9"],
+        "EEEE"       : ["EEHighR9","EELowR9"],
+        "EBEBHighR9" : ["EBHighR9"],
+        "EBEELowR9"  : ["EBLowR9"],
+        "EBEEHighR9" : ["EEHighR9"],
+        "EBEELowR9"  : ["EELowR9"]
+    }, 
+```
+
+
+
+
+
 
 
 
