@@ -10,6 +10,8 @@ Please feel free to contribute to it to make it more useful.
 
 [[Control plots|Control-plots]]
 
+[[From ntuples to workspaces|From-ntuples-to-workspaces]]
+
 [[Background model|Background-model]]
 
 [[Signal model|Signal-model]]
