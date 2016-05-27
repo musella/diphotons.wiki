@@ -20,7 +20,7 @@ The files produced by `templates_maker.py` contain the following:
 * a `cfg` string object, containing a subset of the configuration json;
 * several `TTree` corresponding to the datasets in the workspace (for technical reason the datasets are in fact empty and are filled on-the-fly from the trees).
 
-## Generate workspace files and run background fit.
+## Background model.
 
 The file `diphotons/Analysis/macros/runAllFits_moriond16.sh` contains the list of commands needed to get from trees to combine datacatds. The background fit can be run as follows:
    ```
