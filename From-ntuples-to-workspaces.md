@@ -76,6 +76,14 @@ The several calls to `--parametric-signal` cause all the signal workspace to be 
 
 ### Generating only a subset of the signal points
 
+*TODO*
+
 ### Working with histograms
+
+*TODO*
+
+### Rescaling data to higher luminosities
+
+*TODO*
 
 
