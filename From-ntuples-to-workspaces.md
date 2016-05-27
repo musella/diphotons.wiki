@@ -20,6 +20,20 @@ The files produced by `templates_maker.py` contain the following:
 * a `cfg` string object, containing a subset of the configuration json;
 * several `TTree` corresponding to the datasets in the workspace (for technical reason the datasets are in fact empty and are filled on-the-fly from the trees).
 
+## Before starting
+
+The fits and dacards creations should be performed in `CMSSW_7_1_5`. 
+
+See  [[here|https://twiki.cern.ch/twiki/bin/viewauth/CMS/SWGuideHiggsAnalysisCombinedLimit#ROOT5_SLC6_release_CMSSW_7_1_X]] for instructions on how to set up combine.  
+A patch needs also to be applied on top of combine
+<https://github.com/musella/HiggsAnalysis-CombinedLimit/tree/topic_patch_loadlib_and_nugroups>
+
+Also, flashgg should not be downloaded and only `diphotons/Analysis`, `diphotons/Utils` and `diphoton/RooUtils` need to be compiled.  
+```
+    #FIXME put list of commands
+```
+
+
 ## Background model.
 
 The file `diphotons/Analysis/macros/runAllFits_moriond16.sh` contains the list of commands needed to get from trees to combine datacatds. The background fit can be run as follows:
