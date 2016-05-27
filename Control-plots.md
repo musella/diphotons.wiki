@@ -26,13 +26,13 @@ In this case, for each plot, sample, and category the histogram is read from `<i
 
 ## Diphoton control plots
 
-The script running the diphoton control plots is `diphotons/blob/master/Analysis/macros/control_plots.sh`  
+The script running the diphoton control plots is `diphotons/Analysis/macros/control_plots.sh`  
 
 To run the script.   
-`./control_plot.sh [options] <path_to_the_ntuples_task_folder>`
+`./control_plot.sh [options] <path_to_the_ntuples_task_folder> [output_web_folder]`
 
 The MC is normalized to 1/fb by default, so the luminosity should be specified as one of the options.  
-`./control_plot.sh --lumi <lumi_in_fb> <path_to_the_ntuples_task_folder>`
+`./control_plot.sh --lumi <lumi_in_fb> <path_to_the_ntuples_task_folder> [output_web_folder]`
 On top of that, the MC can be scaled up or down using the `--fudge` option.
  
 The script contains command lines used to run standard data/MC comparisons, efficiency plots and purity plots. The two latter are commented by default.   
@@ -41,4 +41,18 @@ The script contains command lines used to run standard data/MC comparisons, effi
    ## ./basic_plots.py --load purity_plots.json -O $www/$target/purity     --input-dir $src 
    ## ./eff_plots.py --load eff_plots.json      -O $www/$target/efficiency --input-dir $src 
 ```
+
+The plots are created in the folder `<output_web_folder>/<path_to_the_ntuples_task_folder>`. This can be overridden by the `-O` option. 
+
+To compare data and MC which live in different file, the absolute path to the MC file can be specified as `--mc-file <absolute_path>`.
+ 
+## Zee control plots
+
+The script to run Zee control plots is analogous to the diphoton one and it is located in  
+`diphotons/blob/master/Analysis/macros/zee_plots.sh`.
+
+## Hacking the JSON files
+
+
+
 
