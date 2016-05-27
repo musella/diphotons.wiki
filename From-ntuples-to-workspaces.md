@@ -32,4 +32,4 @@ The file `diphotons/Analysis/macros/runAllFits_moriond16.sh` contains the list o
 
 The input folder, `full_analysis_spring16v1_sync_v1_cert_data` in the above example, is searched for in the execution folder or else in `~musella/public/worspace/exo`. 
 
-*Note*: please make sure to include the option `--plot-blind 500,4000` when dealing with blind data.
+**Note**: please make sure to include the option `--plot-blind 500,4000` when dealing with blind data.
