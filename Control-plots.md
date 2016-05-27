@@ -27,7 +27,8 @@ In this case, for each plot, sample, and category the histogram is read from `<i
 ## Diphoton control plots
 
 The script running the diphoton control plots is `diphotons/blob/master/Analysis/macros/control_plots.sh`  
-How to run the script.   
+
+To run the script.   
 `./control_plot.sh [options] <path_to_the_ntuples_task_folder>`
 
 The MC is normalized to 1/fb by default, so the luminosity should be specified as one of the options.  
@@ -41,9 +42,3 @@ The script contains command lines used to run standard data/MC comparisons, effi
    ## ./eff_plots.py --load eff_plots.json      -O $www/$target/efficiency --input-dir $src 
 ```
 
-
-
-
-
-
- 
