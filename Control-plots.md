@@ -1,8 +1,11 @@
 # Control plots
 
-Control plots can be run out of the output of the files produced by the ntuplization code.  
+Control plots can be run out of the output of the files produced by the ntuplization code. 
 The corresponding scripts are configures with JSON files like, e.g. `diphotons/Analysis/macros/basic_plots.json`.  
-These contains three sets of datasets: `data`, `bkg` and `sig`. The scripts generally make data/MC comparison plots of pre-filled histograms contained in the files. The list of plots to be run is specified in `plots`.  
+
+## Quick intro to to the structure of the JSON files
+
+The JSON files for the plotting scripts contains three sets of datasets: `data`, `bkg` and `sig`. The scripts generally make data/MC comparison plots of pre-filled histograms contained in the files. The list of plots to be run is specified in `plots`.  
 The `data`, `sig` and `bkg` entries have the following formats:   
 ```
     "data" : [
@@ -19,6 +22,27 @@ The `template` configuration item determines how each histogram is then read.
 `"template": "histograms/%(sample)s_%(cat)s%(name)s"`  
 
 In this case, for each plot, sample, and category the histogram is read from `<input_file>/<input_folder>/histograms/<sample_name>_<category><histogram_name>`.
+
+
+## Diphoton control plots
+
+The script running the diphoton control plots is `diphotons/blob/master/Analysis/macros/control_plots.sh`  
+How to run the script.   
+`./control_plot.sh [options] <path_to_the_ntuples_task_folder>`
+
+The MC is normalized to 1/fb by default, so the luminosity should be specified as one of the options.  
+`./control_plot.sh --lumi <lumi_in_fb> <path_to_the_ntuples_task_folder>`
+On top of that, the MC can be scaled up or down using the `--fudge` option.
+ 
+The script contains command lines used to run standard data/MC comparisons, efficiency plots and purity plots. The two latter are commented by default.   
+   ```
+   ./basic_plots.py --load basic_plots.json  -O $www/$target/selection  --input-dir $src $lumi $data_file $opts
+   ## ./basic_plots.py --load purity_plots.json -O $www/$target/purity     --input-dir $src 
+   ## ./eff_plots.py --load eff_plots.json      -O $www/$target/efficiency --input-dir $src 
+```
+
+
+
 
 
 
