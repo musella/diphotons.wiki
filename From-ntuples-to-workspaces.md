@@ -33,3 +33,20 @@ The file `diphotons/Analysis/macros/runAllFits_moriond16.sh` contains the list o
 The input folder, `full_analysis_spring16v1_sync_v1_cert_data` in the above example, is searched for in the execution folder or else in `~musella/public/worspace/exo`. 
 
 **Note**: please make sure to include the option `--plot-blind 500,4000` when dealing with blind data.
+
+## Signal model
+
+The signal model is interpolated using a separate piece of code that still needs to be documented. Here we will assume that the model exists and that it is available in separate workspaces.
+
+### Signal normalization
+
+The signal normalization is determined interpolating the `exA` curves for each category. This is done with the `signal_norm.py` script.  
+```
+    ./signal_norm.py --gen-file ~/public/workspace/exo/full_analysis_gen_only_v2/output.root \
+    --reco-file ~musella/public/workspace/exo/full_analysis_moriond16v1_sync_v4_data/output.root \
+    --x-sections ../../MetaData/data/cross_sections_gen_grid.json \
+    --plot-acceptance -O ~/www/exo/exA
+```
+
+
+
