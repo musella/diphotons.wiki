@@ -30,7 +30,21 @@ A patch needs also to be applied on top of combine
 
 Also, flashgg should not be downloaded and only `diphotons/Analysis`, `diphotons/Utils` and `diphoton/RooUtils` need to be compiled.  
 ```
-    #FIXME put list of commands
+    scram project -n CMBN_7_1_5 CMSSW CMSSW_7_1_5
+    cd CMBN_7_1_5/src
+    cmsenv
+
+    git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
+    cd HiggsAnalysis/CombinedLimit
+    git checkout v5.0.3  -b combine_71X
+
+    git remote add musella https://github.com/musella/HiggsAnalysis-CombinedLimit.git
+    git fetch musella
+    git merge musella/topic_patch_loadlib_and_nugroups -m 'merged musella/topic_patch_loadlib_and_nugroups'
+
+    cd $CMSSW_BASE/src
+    git clone https://github.com/musella/diphotons.git
+    scram b diphotons/{Utils,RooUtils} HiggsAnalysis/CombinedLimit
 ```
 
 
