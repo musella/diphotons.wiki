@@ -14,6 +14,7 @@ Please feel free to contribute to it to make it more useful.
 * [[Background model|From-ntuples-to-workspaces#background-model]]
 * [[Signal model|From-ntuples-to-workspaces#signal-model]]
 * [[Datacards|From-ntuples-to-workspaces#datacards]]
+* [[Analysis develompent|From-ntuples-to-workspaces#topics-relevant-for-analysis-development]]
 
 [[Running combine|Running-combine]]
 
