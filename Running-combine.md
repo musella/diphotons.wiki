@@ -21,17 +21,17 @@ The accepted `options` are:
 ## Cheat-sheet for combine commands
 
 * Expected limits  
-`   ./combineall.sh <folder> <coupling> --run expected -M Asymptotic --rMax 60 --hadd`
+```   ./combineall.sh <folder> <coupling> --run expected -M Asymptotic --rMax 60 --hadd```
 * Expected and observed limits  
-`   ./combineall.sh <folder> <coupling> --run both -M Asymptotic --rMax 60 --hadd`
+```   ./combineall.sh <folder> <coupling> --run both -M Asymptotic --rMax 60 --hadd```
 * Expected significance  
-`   ./combineall.sh <folder> <coupling> -M ProfileLikelihood --significance --pvalue -t -1 --expectSignal <xsec> --hadd`
+```   ./combineall.sh <folder> <coupling> -M ProfileLikelihood --significance --pvalue -t -1 --expectSignal <xsec> --hadd```
 * Observed significance  
-`   ./combineall.sh <folder> <coupling> -M ProfileLikelihood --significance --pvalue --hadd`
+```   ./combineall.sh <folder> <coupling> -M ProfileLikelihood --significance --pvalue --hadd```
 * S+B fit  
-`   combine -M MultiDimFit -P r --setPhysicsModelParameterRanges r=0,10  <datacard> -n k_<coup>_bestFit -L libdiphotonsUtils -m <mass> --minimizerStrategy 2 --saveWorkspace`
+```   combine -M MultiDimFit -P r --setPhysicsModelParameterRanges r=0,10  <datacard> -n k_<coup>_bestFit -L libdiphotonsUtils -m <mass> --minimizerStrategy 2 --saveWorkspace```
 * mu-scan  
-`   combine -M MultiDimFit --algo=grid --points 200 -P r --setPhysicsModelParameterRanges r=0,10  <datacard> -n k_<coup>_rComb -L libdiphotonsUtils -m $mass --minimizerStrategy 2`
+```   combine -M MultiDimFit --algo=grid --points 200 -P r --setPhysicsModelParameterRanges r=0,10  <datacard> -n k_<coup>_rComb -L libdiphotonsUtils -m $mass --minimizerStrategy 2```
 * separate mu for 8/13 TeV  
 ```   
     text2workspace.py -P HiggsAnalysis.CombinedLimit.PhysicsModel:multiSignalModel --PO map=.*Name.*sig:r8TeV[0,10] --PO map=.*ch.*ch.*sig:r13TeV[0,10] -m <mass> <datacard>.txt -o <datacard>_twomus.root  -L libdiphotonsUtils
