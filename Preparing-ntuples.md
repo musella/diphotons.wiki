@@ -41,3 +41,9 @@ The script execution can be stopped and restarted. Restarting the execution may 
 At any time, the status of a given task can be checked by running  
 ``fggRunJobs.py --load <task_dir>/config.json --summary``  
 
+
+## Updating the pileup target
+
+## Running on a subset of the lumi sections
+
+
