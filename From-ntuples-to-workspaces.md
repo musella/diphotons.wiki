@@ -92,7 +92,7 @@ The several calls to `--parametric-signal` cause all the signal workspace to be 
 
 *TODO*
 
-### Working with histograms
+### Working with histogram for signal model
 
 *TODO*
 
