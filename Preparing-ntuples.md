@@ -12,6 +12,10 @@ A list of example command lines to run the code is kept in `diphotons/Analysis/m
 
 Json files with samples selections are all kept under `diphotons/Analysis/config/`
 
+*Note*: the list of datasets in the JSON files is not always up to date, the lumi section masks needs to be updated weekly,... Before running make sure that what you are about to run is what you intend to do.  
+See the section [[below|#Updating-configurations]] for specific topics.
+
+
 ## Configuration for Zee control plots
 
 The json file with the samples selection is `diphotons/Analysis/config/jobs_dielectrons_80.json`
@@ -42,7 +46,48 @@ At any time, the status of a given task can be checked by running
 ``fggRunJobs.py --load <task_dir>/config.json --summary``  
 
 
-## Updating the pileup target
+## Updating configurations
+
+### List of samples
+
+Open and edit the json file to make sure that you are running on everything you need.
+``` 
+    emacs -nw  ../config/jobs_diphoton_80.json
+
+    "processes" : {
+        "Data" : [
+                "/DoubleEG/musella-EXOSpring16_v1_p3-diphotons_80_v1-v0-Run2016B-Prom\
+ptReco-v1-ea408274daa18c6402a808da38fd2b89/USER",
+                "/DoubleEG/musella-EXOSpring16_v1_p3-diphotons_80_v1-v0-Run2016B-Prom\
+ptReco-v2-ea408274daa18c6402a808da38fd2b89/USER"
+        ],
+
+        "GGJets_M-60To13000_Pt-50-sherpa" : [
+        "/GGJets_M-1000To2000_Pt-50_13TeV-sherpa",
+        "/GGJets_M-2000To4000_Pt-50_13TeV-sherpa",
+        "/GGJets_M-500To1000_Pt-50_13TeV-sherpa",
+        "/GGJets_M-6000To8000_Pt-50_13TeV-sherpa",
+        "/GGJets_M-60To200_Pt-50_13TeV-sherpa",
+        "/GGJets_M-8000To13000_Pt-50_13TeV-sherpa"
+        ],
+        ....
+```
+
+To just run on data you can comment out, i.e. move to a section called `_processes` the list of processes you don't want to run on. Alternatively, you can use the `--dsfilter` option in `fggRunJobs.py`.
+
+To obtain the full list of data datasets, you can look at the datasets catalog
+```
+    fggManageSamples.py -m diphotons -C EXOSpring16_v1 list raw  | grep DoubleEG
+
+
+```
+
+### Lumi mask
+
+The list of lumi sections to run on is specified on the `cmdline` section of the JSON files. Make sure it is the latest greatest before you start running on data.
+
+
+### Updating the pileup target
 
 1. Get lumi json from catalog
 ```
@@ -63,8 +108,5 @@ At any time, the status of a given task can be checked by running
 ```
     python pu2string.py DoubleEG_2705_cert.root
 ```
-
-
-## Running on a subset of the lumi sections
 
 
