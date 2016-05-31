@@ -3,7 +3,7 @@
 Control plots can be run out of the output of the files produced by the ntuplization code. 
 The corresponding scripts are configures with JSON files like, e.g. `diphotons/Analysis/macros/basic_plots.json`.  
 
-## Quick intro to to the structure of the JSON files
+## Quick intro to to the structure of the plots JSON files 
 
 The JSON files for the plotting scripts contains three sets of datasets: `data`, `bkg` and `sig`. The scripts generally make data/MC comparison plots of pre-filled histograms contained in the files. The list of plots to be run is specified in `plots`.  
 The `data`, `sig` and `bkg` entries have the following formats:   
