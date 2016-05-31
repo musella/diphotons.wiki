@@ -82,13 +82,7 @@ This will generate a file called `acceptance.json` that is then used by `combine
 This is an example command line to put together signal and background model and prepare combine datacards. 
 
 ```
-   common_opts="--plot-fit-bands --rescale-signal-to 1e-3 --minos-bands --compute-fwhm --generate-ws-bkgnbias --prepare-data --do-parametric-signal-nuisances"
-
-   dir38=full_analysis_moriond16v1_sync_v4_data
-   eosdir38=~/eos/cms/store/user/crovelli/WSdiphoton76x_v4
-   coup=001
-   
-eosmount ~/eos
+  eosmount ~/eos
  common_opts="--plot-fit-bands --rescale-signal-to 1e-3 --minos-bands --compute-fwhm --generate-ws-bkgnbias --prepare-data --do-parametric-signal-nuisances"
 
    dir38=full_analysis_spring16v1_sync_v1
@@ -101,7 +95,7 @@ eosmount ~/eos
    --parametric-signal ${eosdir38}/signalModel76x_${coup}_1000to*__resolv4.root  \
    --parametric-signal ${eosdir38}_smearUp/signalModel76x_${coup}_1000to*__resolv4_smearUp.root \
    --parametric-signal ${eosdir38}_smearDown/signalModel76x_${coup}_1000to*__resolv4_smearDown.root  \
-   --parametric-signal-acceptance  acceptance_76.json --load lumi.json --only-coups {}   \
+   --parametric-signal-acceptance  acceptance_76.json --load lumi.json --only-coups ${coup}   \
    --label spin2_wnuis --do-parametric-signal-nuisances
 ```
 
