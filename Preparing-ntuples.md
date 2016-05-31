@@ -44,6 +44,27 @@ At any time, the status of a given task can be checked by running
 
 ## Updating the pileup target
 
+1. Get lumi json from catalog
+```
+    fggManageSamples.py -m diphotons -C EXOSpring16_v1 getlumi /DoubleEG coutput=DoubleEG_2705_proc.json
+```
+
+1. Get overlap with certification JSON
+```
+    compareJSON.py --and /afs/cern.ch/cms/CAF/CMSCOMM/COMM_DQM/certification/Collisions16/13TeV/Cert_271036-273730_13TeV_PromptReco_Collisions16_JSON.txt DoubleEG_2705_proc.json DoubleEG_2705_cert.json
+```
+
+1. Compute pileup distribution
+```    
+    pileupCalc.py -i DoubleEG_2705_cert.json --inputLumiJSON /afs/cern.ch/cms/CAF/CMSCOMM/COMM_DQM/certification/Collisions16/13TeV/PileUp/pileup_latest.txt  --calcMode true --minBiasXsec 69000 --maxPileupBin 50 --numPileupBins 50  DoubleEG_2705_cert.root
+```
+
+1. Convert to flashgg format
+```
+    python pu2string.py DoubleEG_2705_cert.root
+```
+
+
 ## Running on a subset of the lumi sections
 
 
