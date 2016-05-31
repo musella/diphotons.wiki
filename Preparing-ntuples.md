@@ -46,7 +46,7 @@ At any time, the status of a given task can be checked by running
 
 1. Get lumi json from catalog
 ```
-    fggManageSamples.py -m diphotons -C EXOSpring16_v1 getlumi /DoubleEG coutput=DoubleEG_2705_proc.json
+    fggManageSamples.py -m diphotons -C EXOSpring16_v1 getlumi /DoubleEG output=DoubleEG_2705_proc.json
 ```
 
 1. Get overlap with certification JSON
