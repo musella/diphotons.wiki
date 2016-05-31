@@ -13,7 +13,7 @@ A list of example command lines to run the code is kept in `diphotons/Analysis/m
 Json files with samples selections are all kept under `diphotons/Analysis/config/`
 
 *Note*: the list of datasets in the JSON files is not always up to date, the lumi section masks needs to be updated weekly,... Before running make sure that what you are about to run is what you intend to do.  
-See the section [[below|#Updating-configurations]] for specific topics.
+See the section [[below|Preparing-ntuples#updating-configurations]] for specific topics.
 
 
 ## Configuration for Zee control plots
