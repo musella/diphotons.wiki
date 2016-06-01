@@ -115,4 +115,31 @@ The several calls to `--parametric-signal` cause all the signal workspace to be 
 
 *TODO*
 
+### Optimizing categorization vs Montecarlo
+
+Add a fit with the new categorization in 
+diphoton/Analysis/macros/templates_maker_prepare.json
+see eg cicTestR9
+
+Modify combine_maker.py to take the background normalization from MC and the background shape from prompt-prompt MC.
+In combine_maker.py modify the --bkg-shapes option using
+
+                                    default={ "bkg" : {
+                                    "shape" : "mctruth_pp", "norm" : "mc"}
+
+In case you want to have binned fits to speed up, modify 
+
+                         pdf.fitTo(reduced,RooFit.Strategy(2),*fitops)
+into
+
+                         pdf.fitTo(binned,RooFit.Strategy(2),*fitops)
+in combine_maker.py, fitBackground
+
+Run the `diphotons/Analysis/macros/runAllFits_moriond16.sh` macro with the following options:
+   ```
+   common_opts="--rescale-signal-to 1e-3 --minos-bands --compute-fwhm"
+
+./combine_maker.sh $dir38 --lumi 0.25 --fit-name cic2  $common_opts --generate-signal-dataset --load lumi.json --label spin2_wnuis
+
+
 
