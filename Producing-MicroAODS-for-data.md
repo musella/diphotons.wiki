@@ -67,7 +67,7 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
 1. Launch production  
     ```
     cd ${CAMPAIGN}_p${PART}
-    parallel --ungroup 'crab sub | tee {}.log' ::: *.py # or explicit list of configs to run
+    parallel --ungroup 'crab sub {} | tee {}.log' ::: *.py # or explicit list of configs to run
     ```
 
 1. Monitor production and update catalog, preparing a script to be run continuosly in screen.   
@@ -77,7 +77,7 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
     #!/bin/bash
 
     # import files from DBS
-    fggManageSamples.py fggManageSamples.py -m diphotons -C ${TMP_CATALOG} import '/*/*${MY_GRID_USER}*${CAMPAIGN}_p${PART}*/USER'
+    fggManageSamples.py -m diphotons -C ${TMP_CATALOG} import '/*/*${MY_GRID_USER}*${CAMPAIGN}_p${PART}*/USER'
 
     # run check jobs
     fggManageSamples.py -m diphotons -C ${TMP_CATALOG} check -q 8nm
