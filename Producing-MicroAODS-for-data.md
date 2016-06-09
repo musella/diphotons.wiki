@@ -91,7 +91,8 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
     while [[ 1==1 ]]; do ./mon.sh; sleep 360; done
     ```
 
-1. Once production is over, import new datasets in catalog.  
+1. Once production is over, import new datasets in catalog. 
+   Be aware that p3 has duplicates so fggManageSample will camplain about that, say "yes" to all request in order to  keep all the files.
     ```
     fggManageSamples.py -m diphotons -C ${CAMPAIGN}  catimport diphotons:${TMP_CATALOG}\*Run2016\*
     fggManageSamples.py -m diphotons -C ${CAMPAIGN}  check
