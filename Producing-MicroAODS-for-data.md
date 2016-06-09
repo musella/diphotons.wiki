@@ -96,7 +96,9 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
     ```
     fggManageSamples.py -m diphotons -C ${CAMPAIGN}  catimport diphotons:${TMP_CATALOG}\*Run2016\*
     fggManageSamples.py -m diphotons -C ${CAMPAIGN}  check
+    fggManageSamples.py -m diphotons -C ${CAMPAIGN} overlap /<dataset>*
     ```
+   where <dataset> stands for `DoubleEG`, `SinglePhoton` and `SingleElectron`. Manually check that there are no overlaps between different parts (an empty json should be produced for each comparison pair '{}').
 
 1. Commit new catalog and make pull request.  
     ```
