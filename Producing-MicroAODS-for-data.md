@@ -102,7 +102,7 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
     cd ${CMSSW_BASE}/src/diphotons
     git checkout -b production_${CAMPAIGN}_p${PART}
     
-    git add MetaData/data/${TMP_CATALOG}/datasets.json
+    git add MetaData/data/${CAMPAIGN}/datasets.json
     git commit
 
     MY_GITHUB_NAME=$(git config --get user.github)
