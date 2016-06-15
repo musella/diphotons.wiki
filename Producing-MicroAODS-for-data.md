@@ -61,7 +61,7 @@ The first contains the latest part of the DCS-only JSON coming after the last ce
 
 1. Prepare crab configurations  
     ```
-    ./prepareCrabJobs.py -L 30 -C ${CAMPAIGN}_p${PART} -s all_missing.json -p analysis_microAOD.py
+    ./prepareCrabJobs.py -L 10 -C ${CAMPAIGN}_p${PART} -s all_missing.json -p analysis_microAOD.py
     ```
 
 1. Launch production  
